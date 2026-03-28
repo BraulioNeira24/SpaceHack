@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "Charging Hub Baseline Ecuador 2026",
+    "resolution": "ARCONEL-003/2026",
+    "currency": "USD",
+    "sourceRegion": "Guayaquil-CNEL"
+  },
+  "tariff": {
+    "energyUsdPerKwh": {
+      "peak": {
+        "min": 0.1,
+        "max": 0.12,
+        "reference": 0.11,
+        "window": "18:00-22:00"
+      },
+      "mid": {
+        "min": 0.08,
+        "max": 0.09,
+        "reference": 0.085,
+        "window": "08:00-18:00"
+      },
+      "valley": {
+        "value": 0.05,
+        "window": "22:00-08:00"
+      }
+    },
+    "demandChargeUsdPerKw": 4.05,
+    "referenceFastHubKw": 150
+  },
+  "emissions": {
+    "gridFactorTco2eqPerMwh": 0.1616,
+    "dieselTruckGco2PerKm": {
+      "min": 850,
+      "max": 950,
+      "reference": 900
+    },
+    "dieselKgCo2PerLiter": 2.68
+  },
+  "consumption": {
+    "electricTruckKwhPerKm": {
+      "min": 1.2,
+      "max": 1.5,
+      "reference": 1.35
+    },
+    "forklift3tKwhPerHour": {
+      "min": 4,
+      "max": 6,
+      "reference": 5
+    }
+  },
+  "operationProfiles": {
+    "terrestrial": {
+      "peakShare": 0.3,
+      "midShare": 0.5,
+      "valleyShare": 0.2
+    },
+    "maritime": {
+      "peakShare": 0.2,
+      "midShare": 0.35,
+      "valleyShare": 0.45
+    }
+  }
+}

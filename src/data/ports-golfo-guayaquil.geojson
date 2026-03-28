@@ -1,0 +1,152 @@
+{
+  "type": "FeatureCollection",
+  "name": "puertos_golfo_guayaquil",
+  "metadata": {
+    "description": "Puertos y terminales conectados al Golfo de Guayaquil para uso local sin API externa.",
+    "last_update": "2026-03-28",
+    "sources": [
+      "UN/LOCODE Ecuador",
+      "Cartografia portuaria de operadores de terminales",
+      "OpenStreetMap y Wikidata para georreferenciacion"
+    ],
+    "note": "Coordenadas en WGS84 (EPSG:4326)."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecgye_apg",
+        "name": "Autoridad Portuaria de Guayaquil",
+        "city": "Guayaquil",
+        "country": "Ecuador",
+        "unlocode": "ECGYE",
+        "kind": "Autoridad portuaria",
+        "traffic_score": 93,
+        "confidence": "high"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-79.9005, -2.2742]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecgye_contecon",
+        "name": "CONTECON Guayaquil",
+        "city": "Guayaquil",
+        "country": "Ecuador",
+        "unlocode": "ECGYE",
+        "kind": "Terminal de contenedores",
+        "traffic_score": 96,
+        "confidence": "high"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-79.8878, -2.2638]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecgye_tpg",
+        "name": "Terminal Portuario de Guayaquil",
+        "city": "Guayaquil",
+        "country": "Ecuador",
+        "unlocode": "ECGYE",
+        "kind": "Terminal multiproposito",
+        "traffic_score": 89,
+        "confidence": "medium"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-79.8725, -2.2366]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecgye_trinipuerto",
+        "name": "Trinipuerto",
+        "city": "Guayaquil",
+        "country": "Ecuador",
+        "unlocode": "ECGYE",
+        "kind": "Terminal de contenedores",
+        "traffic_score": 84,
+        "confidence": "medium"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-79.8839, -2.2502]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecpos_dpworld",
+        "name": "DP World Posorja",
+        "city": "Posorja",
+        "country": "Ecuador",
+        "unlocode": "ECPOS",
+        "kind": "Puerto de aguas profundas",
+        "traffic_score": 94,
+        "confidence": "high"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2267, -2.7391]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecpos_general",
+        "name": "Terminales de Posorja",
+        "city": "Posorja",
+        "country": "Ecuador",
+        "unlocode": "ECPOS",
+        "kind": "Zona portuaria",
+        "traffic_score": 81,
+        "confidence": "medium"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.2334, -2.7278]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecpbo_puertobolivar",
+        "name": "Puerto Bolivar",
+        "city": "Machala",
+        "country": "Ecuador",
+        "unlocode": "ECPBO",
+        "kind": "Puerto comercial",
+        "traffic_score": 88,
+        "confidence": "high"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-79.9979, -3.2582]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ecpuna_islapuna",
+        "name": "Muelle de Isla Puna",
+        "city": "Puna",
+        "country": "Ecuador",
+        "unlocode": "ECPNA",
+        "kind": "Muelle logistico",
+        "traffic_score": 63,
+        "confidence": "medium"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-80.0184, -2.7357]
+      }
+    }
+  ]
+}
