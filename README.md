@@ -1,89 +1,133 @@
-# Algoritmo React Earth
+# LogiHaul (algoritmo-react-earth)
 
-Prototipo React organizado en modulos, conservando la distribucion del diseno original:
+LogiHaul is a React + Vite web app for maritime route analysis, emissions estimation, and satellite context validation (Sentinel-5P NO2 + VIIRS), with a FastAPI backend for Earth Engine data.
 
-- Sidebar con 3 vistas: Viaje de Ahorro, Calculo de Ruta, Establecimientos.
-- Mapa reemplazado por Google Maps en modo satelital (estilo Google Earth).
-- Ruta calculada con trazado ortogonal (segmentos cuadrados por coordenadas) y evasion de nudos.
-- Capa de Google Earth Engine (NO2 Sentinel-5P) servida por backend seguro.
-- Dataset local de puertos conectados al Golfo de Guayaquil sin dependencia de API paga.
+## What this project includes
 
-## Requisitos
+- Frontend with 3 main views: Savings, Route Calculation, and Establishments.
+- Google Maps satellite visualization (Google Earth style).
+- Maritime route planning with corridor-based routing and ship-type comparison.
+- Earth Engine-backed NO2 layer served from a secure backend endpoint.
+- Local port dataset for Gulf of Guayaquil logistics analysis.
+
+## Prerequisites
 
 - Node.js 20+
-- API key de Google Maps JavaScript API
+- npm 10+
 - Python 3.10+
-- Credenciales de Earth Engine activas en tu entorno (ADC, `ee.Authenticate` o service account)
+- Google Maps JavaScript API key
+- Google Earth Engine credentials (ADC, `ee.Authenticate`, or service account)
 
-## Ejecucion
-
-1. Copia variables de entorno:
+## 1. Clone the repository
 
 ```bash
-cp .env.example .env
+git clone https://github.com/BraulioNeira24/SpaceHack.git
+cd SpaceHack/algoritmo-react-earth
 ```
 
-2. Coloca tu key en `.env`:
+## 2. Configure frontend environment
 
-```bash
-VITE_GOOGLE_MAPS_API_KEY=TU_API_KEY
+Create a `.env` file in the project root (`algoritmo-react-earth/.env`) with:
+
+```env
+VITE_GOOGLE_MAPS_API_KEY=YOUR_GOOGLE_MAPS_API_KEY
 VITE_API_BASE_URL=http://localhost:8000
 ```
 
-3. Configura backend Earth Engine:
+## 3. Install frontend dependencies
+
+```bash
+npm install
+```
+
+## 4. Configure backend environment
+
+Go to the backend folder and set up Python dependencies.
+
+### Windows (PowerShell)
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+### macOS / Linux
 
 ```bash
 cd backend
-python -m venv .venv
-.venv\\Scripts\\activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-4. Inicia backend:
+Edit `backend/.env` if needed:
+
+```env
+EE_PROJECT_ID=hackspace-491604
+EE_SERVICE_ACCOUNT=
+EE_PRIVATE_KEY_PATH=
+CORS_ORIGIN=http://localhost:5173
+BACKEND_PORT=8000
+```
+
+Notes:
+- If `EE_SERVICE_ACCOUNT` is empty, the backend will try local authenticated Earth Engine credentials.
+- Keep `CORS_ORIGIN` aligned with your frontend dev URL.
+
+## 5. Run the backend
+
+From `algoritmo-react-earth/backend`:
 
 ```bash
-cd backend
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-5. Inicia frontend:
+Backend default URL:
+- `http://localhost:8000`
+
+## 6. Run the frontend
+
+Open a second terminal in `algoritmo-react-earth` and run:
 
 ```bash
-npm install
 npm run dev
 ```
 
-## Variables del backend
+Frontend default URL:
+- `http://localhost:5173`
 
-Archivo: `backend/.env`
+## 7. Build for production
 
-- `EE_PROJECT_ID`: ID del proyecto GCP (ya configurado: `hackspace-491604`).
-- `EE_SERVICE_ACCOUNT` y `EE_PRIVATE_KEY_PATH`: opcionales si usas service account.
-- `CORS_ORIGIN`: origen permitido del frontend.
-
-Si dejas vacio `EE_SERVICE_ACCOUNT`, el backend intenta inicializar Earth Engine con credenciales locales ya autenticadas.
-
-## Build
+From `algoritmo-react-earth`:
 
 ```bash
 npm run build
 ```
 
-## Dataset local de puertos
+To preview the production build locally:
 
-Archivo: `src/data/ports-golfo-guayaquil.geojson`
+```bash
+npm run preview
+```
 
-Contenido:
+## Quick troubleshooting
 
-- Puertos/terminales de Guayaquil, Posorja, Puerto Bolivar e Isla Puna.
-- Campos: `name`, `city`, `unlocode`, `kind`, `traffic_score`, `confidence`.
-- Formato geoespacial WGS84 (lat/lng).
+- If map tiles do not load:
+  - Verify `VITE_GOOGLE_MAPS_API_KEY` is valid and API restrictions allow your local host.
+- If NO2/satellite data fails:
+  - Confirm backend is running and `VITE_API_BASE_URL` points to it.
+  - Verify Earth Engine authentication is available in your environment.
+- If CORS errors appear:
+  - Ensure `backend/.env` has `CORS_ORIGIN=http://localhost:5173` (or your current frontend origin).
 
-Fuentes usadas para consolidar la base local:
+## Data reference
 
-- UN/LOCODE Ecuador.
-- Cartografia y ubicaciones publicadas por operadores portuarios.
-- OpenStreetMap y Wikidata para georreferenciacion.
+Local port dataset:
+- `src/data/ports-golfo-guayaquil.geojson`
 
-Nota: es una base inicial local, util para prototipado y analisis logistico cuando no se dispone de una API gratuita.
+Fields include:
+- `name`, `city`, `unlocode`, `kind`, `traffic_score`, `confidence`
